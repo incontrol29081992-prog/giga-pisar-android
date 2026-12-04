@@ -279,9 +279,10 @@ internal fun SettingsList(
                 SectionTitle(R.string.section_recognition)
                 Group {
                     row {
+                        val newModel = remember { ru.gigapisar.model.ModelManager(context) }.isNewInstalled()
                         OneRow(
-                            title = stringResource(R.string.model_name),
-                            subtitle = stringResource(R.string.model_installed_hint),
+                            title = stringResource(if (newModel) R.string.model_name else R.string.model_name_old),
+                            subtitle = stringResource(if (newModel) R.string.model_installed_hint else R.string.model_old_hint),
                         )
                     }
                 }

@@ -55,6 +55,7 @@ import ru.gigapisar.settings.TakeEdit
 import ru.gigapisar.settings.UpperKey
 import ru.gigapisar.settings.SettingsRepository
 import ru.gigapisar.speech.GigaAmOnnxRecognizer
+import ru.gigapisar.text.Dashes
 import ru.gigapisar.text.Hesitations
 import ru.gigapisar.text.SimpleSyntax
 import ru.gigapisar.update.Updates
@@ -866,10 +867,7 @@ class GigaPisarAccessibilityService : AccessibilityService() {
                         return@launch
                     }
 
-                    val heard =
-                        recognizer.transcribe(
-                            audio,
-                        )
+                    val heard = Dashes.removed(recognizer.transcribe(audio))
                     // "Э-э" and "м-м" go before anything else looks at the text.
                     val recognized = if (dropHesitations) Hesitations.removed(heard) else heard
                     // "Писарь, отмена" at the end: nothing goes in (#19 on macOS, the same on the phone).
@@ -1008,6 +1006,7 @@ class GigaPisarAccessibilityService : AccessibilityService() {
                     settings.lower == TakeEdit.SHORTEN,
                     settings.prompts,
                     settings.lowerLanguage.takeIf { settings.lower == TakeEdit.TRANSLATE },
+                    settings.translateShort,
                 )
             BrainOutcome(answer, original = body.takeIf { it != answer }, label = if (parsed == null) label(settings.lower) else R.string.brain_swapped_edited)
         } catch (error: BrainException) {
@@ -1183,6 +1182,7 @@ class GigaPisarAccessibilityService : AccessibilityService() {
                                 edit == TakeEdit.SHORTEN,
                                 settings.prompts,
                                 language.takeIf { edit == TakeEdit.TRANSLATE },
+                                settings.translateShort,
                             ).let { if (noFinalPeriod) SimpleSyntax.withoutFinalPeriod(it) else it }
                     } catch (error: BrainException) {
                         failure = error.message ?: ""

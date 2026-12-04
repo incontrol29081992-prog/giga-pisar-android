@@ -120,6 +120,7 @@ object SettingsRepository {
     private val upperKeyKey = stringPreferencesKey("upper_key")
     private val upperLanguageKey = stringPreferencesKey("upper_translate_language")
     private val brainSkipShortKey = booleanPreferencesKey("brain_skip_short")
+    private val brainTranslateShortKey = booleanPreferencesKey("brain_translate_short")
 
     private fun brainPromptKey(kind: Brain.Kind) = stringPreferencesKey("brain_prompt_" + kind.name.lowercase())
 
@@ -386,6 +387,8 @@ object SettingsRepository {
         val upperLanguage: String = Brain.DEFAULT_TRANSLATE_LANGUAGE,
         /** "Edit on the fly" leaves a short take alone: it goes in at once, with no request. */
         val skipShort: Boolean = true,
+        /** "Translate" makes a short message of a long take, as "Shorten" does. */
+        val translateShort: Boolean = false,
         /** The parts of the instructions a person rewrote; the core rules are not stored. */
         val prompts: Brain.Custom = Brain.Custom(),
         val providerId: String? = null,
@@ -452,6 +455,7 @@ object SettingsRepository {
                 upper = upperKey(preferences),
                 upperLanguage = language(preferences[upperLanguageKey] ?: preferences[brainTranslateLanguageKey]),
                 skipShort = preferences[brainSkipShortKey] ?: true,
+                translateShort = preferences[brainTranslateShortKey] == true,
                 prompts =
                     Brain.Custom(
                         command = preferences[brainPromptKey(Brain.Kind.COMMAND)],
@@ -547,6 +551,13 @@ object SettingsRepository {
         language: String,
     ) {
         context.settingsDataStore.edit { it[upperLanguageKey] = language }
+    }
+
+    suspend fun setBrainTranslateShort(
+        context: Context,
+        enabled: Boolean,
+    ) {
+        context.settingsDataStore.edit { it[brainTranslateShortKey] = enabled }
     }
 
     suspend fun setBrainSkipShort(

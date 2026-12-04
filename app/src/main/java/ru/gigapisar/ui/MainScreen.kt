@@ -305,6 +305,7 @@ fun MainScreen(activity: ComponentActivity) {
                     return@Column
                 }
                 UpdateBanner(modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp))
+                ModelBanner(modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp))
                 AskNotificationsOnce()
                 ReadyCard(
                     sendKey = sendKey && insertionMode == InsertionMode.TEXT_FIELD,

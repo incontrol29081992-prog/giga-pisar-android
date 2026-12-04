@@ -18,7 +18,11 @@
     <string name="service_enabled">Включены</string>
     <string name="service_disabled">Выключены, нажмите, чтобы включить</string>
 
-    <string name="model_name">Модель GigaAM v3</string>
+    <string name="model_name">Модель GigaAM v4</string>
+    <string name="model_name_old">Модель GigaAM v3</string>
+    <string name="model_new_title">Появилась новая модель распознавания</string>
+    <string name="model_new_text">GigaAM v4 понимает английскую речь на уровне больших современных моделей и правильно пишет английские слова посреди русской речи. Русский тоже стал точнее, особенно сленг и рабочие термины.\n\nСкачается 164 МБ, лучше по Wi-Fi. Пока она качается, Писарь работает как раньше.</string>
+    <string name="model_old_hint">Установлена, 225 МБ. Новая модель ждёт на главном экране</string>
     <string name="downloading_model">Загрузка модели: %1$d%%</string>
     <string name="download_error">Ошибка загрузки: %1$s</string>
     <string name="model_verification_failed">Модель скачана, но проверка установки не пройдена</string>
@@ -59,7 +63,7 @@
     <string name="setup_oem_next">Уже сделал, дальше</string>
     <string name="setup_oem_hint">Это делает только телефон, приложение не может включить такие разрешения само. Если кнопка не открывает нужный экран, найдите его вручную в настройках телефона.</string>
     <string name="setup_model_title">Скачайте модель распознавания</string>
-    <string name="setup_model_text">GigaAM, 225 МБ. Скачивается один раз, потом Писарь работает без интернета. Лучше по Wi-Fi.</string>
+    <string name="setup_model_text">GigaAM, 164 МБ. Скачивается один раз, потом Писарь работает без интернета. Лучше по Wi-Fi.</string>
     <string name="setup_model_button">Скачать</string>
     <string name="setup_model_retry">Попробовать ещё раз</string>
     <string name="ready_title">Попробуйте здесь</string>
@@ -143,7 +147,7 @@
 
     <string name="section_permissions">Разрешения</string>
     <string name="section_recognition">Распознавание</string>
-    <string name="model_installed_hint">Установлена, 225 МБ. Работает без интернета</string>
+    <string name="model_installed_hint">Установлена, 253 МБ. Работает без интернета</string>
 
     <string name="section_about">О приложении</string>
     <string name="about_site">Сайт</string>
@@ -162,6 +166,8 @@
     <string name="no_final_period_hint">Диктовка вставляется без последней точки, сколько бы в ней ни было предложений. Вопросительный и восклицательный знаки остаются</string>
     <string name="drop_hesitations">Убирать «э-э» и «м-м»</string>
     <string name="drop_hesitations_hint">Вырезает из диктовки звуки-запинки: «э-э», «а-а», «м-м». Работает на самом телефоне, без интернета</string>
+    <string name="brain_translate_short">Перевод коротким сообщением</string>
+    <string name="brain_translate_short_hint">Долгую речь Мозг сжимает до сути и пишет на другом языке одно-два предложения. Диктовка короче 12 слов переводится целиком</string>
     <string name="brain_skip_short">Короткие без правки</string>
     <string name="brain_skip_short_hint">Диктовка короче 12 слов вставляется сразу и никуда не отправляется. Команды после слова «Писарь» выполняются всегда</string>
     <string name="brain_swapped_original">Как сказали</string>

@@ -154,6 +154,15 @@ internal fun LowerKeyPage(
                     scope.launch { SettingsRepository.setLowerLanguage(context, language) }
                 }
             }
+            rows += {
+                SwitchItem(
+                    title = R.string.brain_translate_short,
+                    subtitle = R.string.brain_translate_short_hint,
+                    checked = brain.translateShort,
+                    enabled = true,
+                    onChange = { on -> scope.launch { SettingsRepository.setBrainTranslateShort(context, on) } },
+                )
+            }
         }
     }
     // A translation is wanted for a short take too, so the switch has nothing to say then.
@@ -231,6 +240,15 @@ internal fun UpperKeyPage(
                 TranslateLanguageRow(language = brain.upperLanguage) { language ->
                     scope.launch { SettingsRepository.setUpperLanguage(context, language) }
                 }
+            }
+            rows += {
+                SwitchItem(
+                    title = R.string.brain_translate_short,
+                    subtitle = R.string.brain_translate_short_hint,
+                    checked = brain.translateShort,
+                    enabled = true,
+                    onChange = { on -> scope.launch { SettingsRepository.setBrainTranslateShort(context, on) } },
+                )
             }
         }
     }

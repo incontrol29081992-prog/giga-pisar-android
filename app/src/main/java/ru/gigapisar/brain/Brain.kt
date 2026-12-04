@@ -232,8 +232,10 @@ object Brain {
             body =
                 """ПРАВИЛА:
 
-- Пиши так, как носитель языка написал бы то же самое в мессенджере: естественно, а не слово в слово.
-- Сохраняй смысл, тон и манеру говорящего. Вопрос остаётся вопросом, просьба остаётся той же просьбой. Не делай текст официальнее.
+- Это не дословный перевод. Сначала пойми, что человек хочет сказать, потом напиши это так, как носитель языка сам написал бы такое сообщение в мессенджере.
+- Строй фразу по правилам языка перевода, а не по-русски. Русские обороты и присказки, которых в этом языке нет, заменяй на то, что сказал бы носитель в той же ситуации.
+- Пиши живым разговорным языком: короткие фразы, обычные для переписки слова и стяжки (в английском I'm, don't, can't, let's), привычные сокращения там, где живой человек их бы поставил (в английском pls, thx, asap, btw, FYI). Не перебарщивай: сообщение читается легко и не выглядит небрежным.
+- Сохраняй смысл, тон и манеру говорящего: дружеское остаётся дружеским, рабочее остаётся вежливым, но без канцелярита. Вопрос остаётся вопросом, просьба остаётся той же просьбой. Не делай текст официальнее.
 - Убирай слова-паразиты, запинки, ложные начала и случайные повторы. Самоисправления заменяй на итоговый вариант.
 - Исправляй очевидные ошибки распознавания до перевода.
 - Имена, названия и технические термины сохраняй. Числа, даты, время и суммы записывай цифрами.
@@ -250,6 +252,25 @@ object Brain {
         language: String,
         custom: String? = null,
     ): String = TRANSLATE.text(custom) + "\n\nTranslate the dictation into this language: $language. The whole answer is in that language."
+
+    /**
+     * "Short translation": a long take comes out as a short message in the other language,
+     * the way "Shorten" makes one in the speaker's own. Added after the translation
+     * instructions, so a body a person rewrote still applies.
+     */
+    fun shortTranslation(body: String): String {
+        val words = wordCount(body)
+        val target = maxOf(SHORTEN_MIN_WORDS, words / 5)
+        return "\n\nСОКРАЩЕНИЕ: это долгая речь, а собеседнику нужно короткое сообщение. Не переводи всё подряд. " +
+            "Сначала найди суть: повод (что случилось или что человека не устраивает), что он об этом думает или предлагает, " +
+            "о чём просит или спрашивает, зачем это нужно. Потом напиши на языке перевода каждую часть, которая есть в речи, " +
+            "одним коротким предложением, в этом порядке. Всего одно-два предложения; больше только когда в речи несколько " +
+            "разных тем, тогда по одному короткому предложению на тему. Убирай предысторию, рассуждения вслух, сомнения, " +
+            "повторы, примеры и пояснения очевидного. Повод не выбрасывай. Имена, названия, числа, даты, время, суммы и сроки " +
+            "сохраняй. Пожелание («я бы», «хочу», «было бы хорошо») остаётся пожеланием, не превращай его в приказ. " +
+            "В этой диктовке $words слов. Ориентир для сообщения: около $target слов. " +
+            "Длиннее только если иначе потеряется имя, число, дата, просьба или вопрос."
+    }
 
     private fun looksLikeRefusal(
         answer: String,
@@ -317,13 +338,15 @@ object Brain {
         shorten: Boolean = false,
         custom: Custom = Custom(),
         translateTo: String? = null,
+        translateShort: Boolean = false,
     ): String {
         val translating = command == null && !translateTo.isNullOrBlank()
+        val shortTranslation = translating && shortens(body, translateShort)
         val shortening = command == null && !translating && shortens(body, shorten)
         val prompt =
             when {
                 command != null -> "${COMMAND.text(custom.command)}\n\nКоманда пользователя к тексту: $command."
-                translating -> translatePrompt(translateTo!!.trim(), custom.translate)
+                translating -> translatePrompt(translateTo!!.trim(), custom.translate) + if (shortTranslation) shortTranslation(body) else ""
                 shortening -> SHORTEN.text(custom.shorten) + lengthTarget(body) + if (mostlyLatin(body)) KEEP_LANGUAGE else ""
                 else -> TIDY.text(custom.tidy)
             }
@@ -333,7 +356,7 @@ object Brain {
                 shortening || translating -> SHORTEN_TIMEOUT_MS
                 else -> CLEANUP_TIMEOUT_MS
             }
-        val answer = BrainClient.complete(provider, key, model, prompt, body, timeout, if (shortening) SHORTEN_TEMPERATURE else null)
+        val answer = BrainClient.complete(provider, key, model, prompt, body, timeout, if (shortening || shortTranslation) SHORTEN_TEMPERATURE else null)
         // A sane answer is about as long as the text; anything far longer is not an edit.
         if (answer.length > maxOf(4000, body.length * 4)) {
             throw BrainException(
