@@ -2,31 +2,29 @@ package ru.gigapisar.model
 
 object ModelConfig {
     const val DIRECTORY_NAME = "gigaam"
-    const val MODEL_FILE_NAME = "v3_e2e_ctc.int8.onnx"
-    const val VOCAB_FILE_NAME = "v3_e2e_ctc_vocab.txt"
+    const val MODEL_FILE_NAME = "v4_ctc.int8.onnx"
+    const val VOCAB_FILE_NAME = "v4_ctc_e2e_vocab.txt"
     const val READY_FILE_NAME = ".ready"
 
-    // Our GitHub copy first (Hugging Face is often slow or blocked in Russia), then the original.
-    private const val GITHUB = "https://github.com/moznoazachem/giga-pisar-android/releases/download/model-v3/"
-    private const val HUGGING_FACE = "https://huggingface.co/istupakov/gigaam-v3-onnx/resolve/main/"
+    // Hugging Face is often slow or blocked in Russia. When a GitHub mirror of the
+    // files exists, put it first in the lists below.
+    private const val HUGGING_FACE = "https://huggingface.co/istupakov/gigaam-v4-onnx/resolve/main/"
 
     val MODEL_URLS =
         listOf(
-            GITHUB + MODEL_FILE_NAME,
             "$HUGGING_FACE$MODEL_FILE_NAME?download=true",
         )
 
     val VOCAB_URLS =
         listOf(
-            GITHUB + VOCAB_FILE_NAME,
             "$HUGGING_FACE$VOCAB_FILE_NAME?download=true",
         )
 
-    const val EXPECTED_MODEL_SIZE = 224_893_347L
+    const val EXPECTED_MODEL_SIZE = 247_197_219L
     const val MODEL_SHA256 =
-        "2e3fcb7a7b66030336fd10c2fcfb033bd1dc7e1bf238fe5cfd83b1d0cfc9d28e"
+        "0baf443323183ebd8570fdf22c2221820dd37a2d4f2e22cd44ba53c35ea7479a"
     const val VOCAB_SHA256 =
-        "142de7570b3de5b3035ce111a89c228e80e6085273731d944093ddf24fa539cd"
-    const val VOCAB_SIZE = 257
-    const val BLANK_ID = 256
+        "c6a37fab667d53c37e66835c90083808daa116c3993c5e93ce518b5a3896de6e"
+    const val VOCAB_SIZE = 146
+    const val BLANK_ID = 145
 }

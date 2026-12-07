@@ -59,7 +59,7 @@
     <string name="setup_oem_next">Done, next</string>
     <string name="setup_oem_hint">Only the phone can grant these; the app cannot turn them on itself. If a button does not open the right screen, find it by hand in the phone settings.</string>
     <string name="setup_model_title">Download the recognition model</string>
-    <string name="setup_model_text">GigaAM, 225 MB. Downloaded once, then Pisar works offline. Better over Wi-Fi.</string>
+    <string name="setup_model_text">GigaAM, 247 MB. Downloaded once, then Pisar works offline. Better over Wi-Fi.</string>
     <string name="setup_model_button">Download</string>
     <string name="setup_model_retry">Try again</string>
     <string name="ready_title">Try it here</string>
@@ -143,7 +143,7 @@
 
     <string name="section_permissions">Permissions</string>
     <string name="section_recognition">Recognition</string>
-    <string name="model_installed_hint">Installed, 225 MB. Works offline</string>
+    <string name="model_installed_hint">Installed, 247 MB. Works offline</string>
 
     <string name="section_about">About</string>
     <string name="about_site">Website</string>

@@ -97,6 +97,7 @@ class GigaAmOnnxRecognizer(
                         "features" to featureTensor,
                         "feature_lengths" to lengthTensor,
                     ),
+                    setOf(CTC_OUTPUT_NAME),
                 )
 
             result.use { result ->
@@ -105,8 +106,14 @@ class GigaAmOnnxRecognizer(
                     result[0].value
                         as Array<Array<FloatArray>>
 
+                val encodedFrameCount =
+                    minOf(
+                        (frameCount - 1) / SUBSAMPLING_FACTOR + 1,
+                        output[0].size,
+                    )
+
                 return decodeCtc(
-                    output = output[0],
+                    output = output[0].copyOfRange(0, encodedFrameCount),
                     vocabulary = currentVocabulary,
                 )
             }
@@ -616,5 +623,9 @@ class GigaAmOnnxRecognizer(
     private companion object {
         /** A little under the model's 25 seconds, so a cut at the limit never trips it. */
         const val CHUNK_SECONDS = 24.0
+
+        /** v4 CTC has raw and E2E heads; the E2E one adds punctuation and capitalization. */
+        const val CTC_OUTPUT_NAME = "e2e_log_probs"
+        const val SUBSAMPLING_FACTOR = 4
     }
 }

@@ -59,7 +59,7 @@
     <string name="setup_oem_next">Уже сделал, дальше</string>
     <string name="setup_oem_hint">Это делает только телефон, приложение не может включить такие разрешения само. Если кнопка не открывает нужный экран, найдите его вручную в настройках телефона.</string>
     <string name="setup_model_title">Скачайте модель распознавания</string>
-    <string name="setup_model_text">GigaAM, 225 МБ. Скачивается один раз, потом Писарь работает без интернета. Лучше по Wi-Fi.</string>
+    <string name="setup_model_text">GigaAM, 247 МБ. Скачивается один раз, потом Писарь работает без интернета. Лучше по Wi-Fi.</string>
     <string name="setup_model_button">Скачать</string>
     <string name="setup_model_retry">Попробовать ещё раз</string>
     <string name="ready_title">Попробуйте здесь</string>
@@ -143,7 +143,7 @@
 
     <string name="section_permissions">Разрешения</string>
     <string name="section_recognition">Распознавание</string>
-    <string name="model_installed_hint">Установлена, 225 МБ. Работает без интернета</string>
+    <string name="model_installed_hint">Установлена, 247 МБ. Работает без интернета</string>
 
     <string name="section_about">О приложении</string>
     <string name="about_site">Сайт</string>

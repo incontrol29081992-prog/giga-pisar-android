@@ -72,6 +72,9 @@ class ModelManager(
             // Old installation marker must never survive a failed update.
             readyFile.delete()
 
+            // Leftovers of a previous model version (e.g. v3) would stay on disk forever.
+            modelDirectory.listFiles()?.forEach { it.delete() }
+
             val modelPart =
                 File(
                     modelDirectory,
