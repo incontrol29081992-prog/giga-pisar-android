@@ -18,7 +18,7 @@
     <string name="service_enabled">On</string>
     <string name="service_disabled">Off, tap to turn on</string>
 
-    <string name="model_name">GigaAM v3 model</string>
+    <string name="model_name">GigaAM v4 model</string>
     <string name="downloading_model">Downloading the model: %1$d%%</string>
     <string name="download_error">Download failed: %1$s</string>
     <string name="model_verification_failed">The model downloaded but did not pass the check</string>
